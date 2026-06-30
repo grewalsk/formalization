@@ -1,0 +1,55 @@
+{
+  "project": "formalizability-prediction",
+  "config": {
+    "lean_toolchain": "FILL_AT_G0",
+    "mathlib_commit": "FILL_AT_G0",
+    "beq_variant": "exact_only",
+    "models": ["FILL_modelA", "FILL_modelB", "FILL_modelC"],
+    "sampling": { "k": 8, "temperature": 0.0, "top_p": 1.0, "seed": 0 },
+    "seeds": [0, 1],
+    "fdr_q": 0.05,
+    "seed_stability_tolerance": 0.02,
+    "plateau_epsilon": 0.005,
+    "feature_families_frozen": false
+  },
+  "gates": {
+    "G0_design": "pending",
+    "G1_labels": "pending",
+    "G2_feature_freeze": "pending",
+    "G3_results": "pending",
+    "G4_writeup": "pending"
+  },
+  "hypotheses": {
+    "H1": { "verdict": null, "test": "sign+significance of token_count and quantifier_alternation_depth, L2 logistic, both targets", "threshold": "positive, BH-corrected p<0.05" },
+    "H2": { "verdict": null, "test": "LR of adding domain after length vs adding top surface feature after length, y_semantic", "threshold": "domain deltaAUC - surface deltaAUC > 0.03, holds in residualized and stratified" },
+    "H3": { "verdict": null, "test": "explicit_domain_ratio coefficient sign across targets, feature x target interaction", "threshold": "significant negative for y_semantic, not significant for y_compile, BH-corrected" },
+    "H4": { "verdict": null, "test": "Spearman corr of permutation-importance vectors, y_compile vs y_semantic", "threshold": "rho < 0.5, bootstrap CI excludes 0.7" },
+    "H5": { "verdict": null, "test": "paired delta PR-AUC, mechanical set vs embedding model, per target, grouped CV", "threshold": "abs(delta) < 0.03 on y_compile; embedding - mechanical > 0.05 on y_semantic" },
+    "H6": { "verdict": null, "test": "train on model A labels, eval on model B labels, vs within-model CV, both targets", "threshold": "transfer gap larger for y_semantic than y_compile, report with bootstrap CIs" }
+  },
+  "corpus": { "n_statements": 0, "n_rows": 0, "sources": [], "contamination_notes": "" },
+  "labels": { "generated": false, "noise_audit_kappa": null, "cache_dir": "cache/lean_repl" },
+  "features": { "families": [], "matrix_hash": null },
+  "experiments": [],
+  "backlog": [
+    { "task": "baseline majority-class and length-only logistic, target y_compile", "owner": "modeling", "priority": 10 },
+    { "task": "baseline majority-class and length-only logistic, target y_semantic", "owner": "modeling", "priority": 11 },
+    { "task": "baseline domain-only model, both targets", "owner": "modeling", "priority": 12 },
+    { "task": "L1 and L2 logistic with full mechanical feature set, target y_compile, nested CV + calibration", "owner": "modeling", "priority": 20 },
+    { "task": "L1 and L2 logistic with full mechanical feature set, target y_semantic, nested CV + calibration", "owner": "modeling", "priority": 21 },
+    { "task": "gradient-boosted trees + random forest, target y_compile, nested CV + calibration", "owner": "modeling", "priority": 22 },
+    { "task": "gradient-boosted trees + random forest, target y_semantic, nested CV + calibration", "owner": "modeling", "priority": 23 },
+    { "task": "permutation importance + SHAP + partial dependence for top-5 features, both targets", "owner": "analysis", "priority": 30 },
+    { "task": "confound controls (covariate, residualized, stratified) for every claimed feature effect, both targets", "owner": "analysis", "priority": 31 },
+    { "task": "embedding-logistic comparator (Family G), both targets, for H5", "owner": "modeling", "priority": 32 },
+    { "task": "by-benchmark distribution-shift split (train MiniF2F, test ProofNet), both targets", "owner": "modeling", "priority": 33 },
+    { "task": "test H1", "owner": "analysis", "priority": 40 },
+    { "task": "test H2", "owner": "analysis", "priority": 41 },
+    { "task": "test H3", "owner": "analysis", "priority": 42 },
+    { "task": "test H4", "owner": "analysis", "priority": 43 },
+    { "task": "test H5", "owner": "analysis", "priority": 44 },
+    { "task": "test H6", "owner": "analysis", "priority": 45 }
+  ],
+  "final_test_used": false,
+  "done": false
+}
